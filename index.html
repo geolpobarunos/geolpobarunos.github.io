@@ -380,9 +380,9 @@ button{font-family:inherit}
   .fee tbody tr.fee-gh:first-child{margin-top:0}
   .fee tbody th[scope="colgroup"]{display:block; padding:8px 12px; border-radius:8px; font-size:12.5px}
   .fee tbody tr:not(.fee-gh){display:grid; grid-template-columns:1fr auto; gap:2px 10px; align-items:baseline; margin-top:8px; padding:13px 14px; background:var(--card); border:1px solid var(--line); border-radius:10px}
-  .fee tbody tr:not(.fee-gh) th[scope="row"]{grid-column:1; padding:0; border:0; font-size:14.5px; font-weight:700}
-  .fee tbody tr:not(.fee-gh) .amt{grid-column:2; padding:0; border:0; font-size:14px}
-  .fee tbody tr:not(.fee-gh) .rem{grid-column:1/-1; padding:0; border:0; font-size:12px}
+  .fee tbody tr:not(.fee-gh) th[scope="row"]{grid-row:1; grid-column:1; padding:0; border:0; font-size:14.5px; font-weight:700; align-self:start}
+  .fee tbody tr:not(.fee-gh) .amt{grid-row:1; grid-column:2; padding:0; border:0; font-size:14px; align-self:start}
+  .fee tbody tr:not(.fee-gh) .rem{grid-row:2; grid-column:1/-1; padding:0; border:0; font-size:12px}
   .fee tbody tr:not(.fee-gh) .none{display:none}
   .fee-foot{margin-top:16px; border:0; border-radius:10px}
 }
