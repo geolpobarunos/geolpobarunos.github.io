@@ -346,6 +346,45 @@ button{font-family:inherit}
 .cta-bar a.tel{background:var(--teal); color:#fff; border-color:var(--teal)}
 @media (min-width:1000px){ .cta-bar{display:none} body{padding-bottom:0} }
 
+/* non-covered fees */
+.fee-meta{display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:var(--r); overflow:hidden; margin-bottom:16px}
+.fee-meta div{background:var(--card); padding:11px 14px}
+.fee-meta dt{font-size:11px; font-weight:700; color:var(--muted); letter-spacing:.04em}
+.fee-meta dd{margin:3px 0 0; font-size:13px; line-height:1.5; color:var(--head); font-weight:600; word-break:keep-all}
+.fee-meta a{color:inherit; border-bottom:1px solid color-mix(in srgb, var(--teal) 45%, transparent)}
+.fee-filter{display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; padding:0 0 3px; margin-bottom:14px}
+.fee-filter::-webkit-scrollbar{display:none}
+.fee-chip{flex:0 0 auto; border:1px solid var(--line); background:var(--card); color:var(--text); font-size:13px; font-weight:700; padding:8px 13px; border-radius:999px; cursor:pointer; white-space:nowrap; transition:background .15s, color .15s, border-color .15s}
+.fee-chip[aria-pressed="true"]{background:var(--navy); border-color:var(--navy); color:#fff}
+.fee-card{background:var(--card); border:1px solid var(--line); border-radius:var(--r); overflow:hidden; box-shadow:var(--shadow)}
+.fee{width:100%; border-collapse:collapse; font-size:14px}
+.fee tr[hidden]{display:none !important}
+.fee thead th{background:var(--bg2); color:var(--muted); font-size:11.5px; letter-spacing:.06em; font-weight:700; padding:10px 16px; text-align:left; border-bottom:1px solid var(--line)}
+.fee thead th.amt{text-align:right}
+.fee tbody th[scope="colgroup"]{background:color-mix(in srgb, var(--teal) 9%, transparent); color:color-mix(in srgb, var(--teal) 80%, var(--head)); font-size:12.5px; font-weight:700; letter-spacing:.01em; padding:9px 16px; text-align:left}
+.fee tbody tr.fee-gh + tr th,.fee tbody tr.fee-gh + tr td{border-top:0}
+.fee tbody tr:not(.fee-gh) th,.fee tbody tr:not(.fee-gh) td{padding:12px 16px; border-top:1px solid var(--line); text-align:left}
+.fee tbody tr:not(.fee-gh) th[scope="row"]{font-size:14px; font-weight:600; color:var(--head); letter-spacing:-.01em}
+.fee .rem{font-size:13px; color:var(--muted)}
+.fee .amt{text-align:right; font-weight:700; color:var(--head); white-space:nowrap; font-variant-numeric:tabular-nums; letter-spacing:0}
+.fee-foot{margin:0; padding:13px 16px; border-top:1px solid var(--line); background:var(--bg2); font-size:12.5px; line-height:1.7; color:var(--muted)}
+@media (min-width:760px){ .fee-meta{grid-template-columns:1.15fr .7fr 2.15fr .95fr .85fr} }
+@media (max-width:719px){
+  .fee-meta{grid-template-columns:1fr}
+  .fee-card{background:transparent; border:0; border-radius:0; box-shadow:none; overflow:visible}
+  .fee,.fee tbody{display:block}
+  .fee thead{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+  .fee tbody tr.fee-gh{display:block; margin:20px 0 0}
+  .fee tbody tr.fee-gh:first-child{margin-top:0}
+  .fee tbody th[scope="colgroup"]{display:block; padding:8px 12px; border-radius:8px; font-size:12.5px}
+  .fee tbody tr:not(.fee-gh){display:grid; grid-template-columns:1fr auto; gap:2px 10px; align-items:baseline; margin-top:8px; padding:13px 14px; background:var(--card); border:1px solid var(--line); border-radius:10px}
+  .fee tbody tr:not(.fee-gh) th[scope="row"]{grid-column:1; padding:0; border:0; font-size:14.5px; font-weight:700}
+  .fee tbody tr:not(.fee-gh) .amt{grid-column:2; padding:0; border:0; font-size:14px}
+  .fee tbody tr:not(.fee-gh) .rem{grid-column:1/-1; padding:0; border:0; font-size:12px}
+  .fee tbody tr:not(.fee-gh) .none{display:none}
+  .fee-foot{margin-top:16px; border:0; border-radius:10px}
+}
+
 /* motion */
 @media (prefers-reduced-motion: no-preference){
   html.js .reveal{opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease}
@@ -380,6 +419,7 @@ button{font-family:inherit}
       <a href="#rehab">도수·재활치료</a>
       <a href="#hours">진료시간</a>
       <a href="#location">오시는 길</a>
+      <a href="#non-covered">비급여</a>
     </nav>
     <div class="hd-extra">
       <a class="hd-tel" href="tel:031-983-7588"><svg><use href="#i-phone"/></svg>031-983-7588</a>
@@ -401,6 +441,7 @@ button{font-family:inherit}
       <a href="#facility">내부시설</a>
       <a href="#hours">진료시간</a>
       <a href="#location">오시는 길</a>
+      <a href="#non-covered">비급여 안내</a>
     </div>
   </div>
 </header>
@@ -712,6 +753,73 @@ button{font-family:inherit}
       </div>
     </div>
   </section>
+
+  <!-- NON-COVERED FEES -->
+  <section class="sec alt" id="non-covered" aria-labelledby="fee-h">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sh-top"><span class="num">10</span><span class="kick">Non-covered fees</span></div>
+        <h2 id="fee-h">비급여 진료비용 안내</h2>
+        <p class="sec-lead">건강보험(급여)이 적용되지 않아 환자가 전액 부담하는 비급여 항목과 금액입니다. 부위·약제·치료 시간에 따라 비용이 달라질 수 있고, 실제 비용은 진료 전에 담당 의료진이 안내해 드립니다.</p>
+      </div>
+
+      <dl class="fee-meta reveal">
+        <div><dt>의료기관명</dt><dd>걸포바른정형외과의원</dd></div>
+        <div><dt>개설자</dt><dd>양성석</dd></div>
+        <div><dt>주소</dt><dd>경기도 김포시 걸포2로 33, 6층 602, 603호</dd></div>
+        <div><dt>전화</dt><dd><a href="tel:031-983-7588">031-983-7588</a></dd></div>
+        <div><dt>FAX</dt><dd>031-983-7589</dd></div>
+      </dl>
+
+      <div class="fee-filter reveal" role="group" aria-label="비급여 항목 구분">
+        <button type="button" class="fee-chip" data-fee="all" aria-pressed="true">전체 24</button>
+        <button type="button" class="fee-chip" data-fee="act" aria-pressed="false">행위료·약재비 5</button>
+        <button type="button" class="fee-chip" data-fee="phys" aria-pressed="false">이학요법료 4</button>
+        <button type="button" class="fee-chip" data-fee="mat" aria-pressed="false">치료재료대 7</button>
+        <button type="button" class="fee-chip" data-fee="cert" aria-pressed="false">제증명수수료 8</button>
+      </div>
+
+      <div class="fee-card reveal">
+        <table class="fee">
+          <caption class="sr">걸포바른정형외과의원 비급여 진료비용</caption>
+          <thead>
+            <tr><th scope="col">항목</th><th scope="col">비고</th><th scope="col" class="amt">금액</th></tr>
+          </thead>
+          <tbody>
+            <tr class="fee-gh" data-g="act"><th scope="colgroup" colspan="3">행위료 및 약재비</th></tr>
+            <tr data-g="act"><th scope="row">초음파 진단료</th><td class="rem">부위에 따라 상이함</td><td class="amt">10,000~100,000원</td></tr>
+            <tr data-g="act"><th scope="row">리포라제</th><td class="rem">부위 및 약제에 따라 상이함</td><td class="amt">10,000~200,000원</td></tr>
+            <tr data-g="act"><th scope="row">DNA주사</th><td class="rem">부위 및 약제에 따라 상이함</td><td class="amt">10,000~200,000원</td></tr>
+            <tr data-g="act"><th scope="row">영양수액</th><td class="rem">약제에 따라 상이함</td><td class="amt">30,000~100,000원</td></tr>
+            <tr data-g="act"><th scope="row">통증수액</th><td class="rem">약제에 따라 상이함</td><td class="amt">30,000~100,000원</td></tr>
+            <tr class="fee-gh" data-g="phys"><th scope="colgroup" colspan="3">이학요법료</th></tr>
+            <tr data-g="phys"><th scope="row">도수치료</th><td class="rem">치료시간에 따라 상이함</td><td class="amt">80,000~150,000원</td></tr>
+            <tr data-g="phys"><th scope="row">체외충격파치료</th><td class="rem">치료시간에 따라 상이함</td><td class="amt">30,000~200,000원</td></tr>
+            <tr data-g="phys"><th scope="row">크라이오(신장분사치료)</th><td class="rem">치료시간에 따라 상이함</td><td class="amt">15,000~200,000원</td></tr>
+            <tr data-g="phys"><th scope="row">증식치료(PROLO)</th><td class="rem">부위 및 약제에 따라 상이함</td><td class="amt">30,000~200,000원</td></tr>
+            <tr class="fee-gh" data-g="mat"><th scope="colgroup" colspan="3">치료재료대</th></tr>
+            <tr data-g="mat"><th scope="row">목발</th><td class="rem none">&mdash;</td><td class="amt">20,000원</td></tr>
+            <tr data-g="mat"><th scope="row">캐스트 슈즈</th><td class="rem none">&mdash;</td><td class="amt">10,000원</td></tr>
+            <tr data-g="mat"><th scope="row">보호대</th><td class="rem">부위에 따라 상이함</td><td class="amt">15,000~60,000원</td></tr>
+            <tr data-g="mat"><th scope="row">팔걸이</th><td class="rem none">&mdash;</td><td class="amt">5,000원</td></tr>
+            <tr data-g="mat"><th scope="row">쿨밴드</th><td class="rem none">&mdash;</td><td class="amt">15,000원</td></tr>
+            <tr data-g="mat"><th scope="row">8자밴드</th><td class="rem none">&mdash;</td><td class="amt">20,000원</td></tr>
+            <tr data-g="mat"><th scope="row">Finger splint (개구리형)</th><td class="rem none">&mdash;</td><td class="amt">5,000원</td></tr>
+            <tr class="fee-gh" data-g="cert"><th scope="colgroup" colspan="3">제증명수수료</th></tr>
+            <tr data-g="cert"><th scope="row">일반진단서(국문)</th><td class="rem none">&mdash;</td><td class="amt">10,000원</td></tr>
+            <tr data-g="cert"><th scope="row">일반진단서(영문)</th><td class="rem none">&mdash;</td><td class="amt">20,000원</td></tr>
+            <tr data-g="cert"><th scope="row">상해진단서</th><td class="rem none">&mdash;</td><td class="amt">100,000원</td></tr>
+            <tr data-g="cert"><th scope="row">소견서(학교/직장제출용)</th><td class="rem none">&mdash;</td><td class="amt">10,000원</td></tr>
+            <tr data-g="cert"><th scope="row">근로능력평가용진단서</th><td class="rem none">&mdash;</td><td class="amt">10,000원</td></tr>
+            <tr data-g="cert"><th scope="row">통원확인서/진료확인서</th><td class="rem none">&mdash;</td><td class="amt">3,000원</td></tr>
+            <tr data-g="cert"><th scope="row">초진기록지/진료기록사본</th><td class="rem">6매부터, 장당 100원</td><td class="amt">장당 1,000원</td></tr>
+            <tr data-g="cert"><th scope="row">진료기록영상/방사선필름복사(CD)</th><td class="rem none">&mdash;</td><td class="amt">10,000원</td></tr>
+          </tbody>
+        </table>
+        <p class="fee-foot">표시된 금액은 원내에 게시한 의료보수표와 같습니다. 사용량과 재료에 따라 금액이 달라질 수 있으므로, 진료 전에 전화(031-983-7588)로 확인하시면 정확합니다.</p>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="ft">
@@ -721,6 +829,7 @@ button{font-family:inherit}
       <dl style="margin-top:14px">
         <div><dt>주소</dt><dd>경기도 김포시 걸포2로 33 SH1012타워 6층 602·603호</dd></div>
         <div><dt>전화</dt><dd>031-983-7588</dd></div>
+        <div><dt>팩스</dt><dd>031-983-7589</dd></div>
         <div><dt>진료</dt><dd>월~금 09:00–19:00 · 토 09:00–13:00 · 일 휴진</dd></div>
       </dl>
     </div>
@@ -730,12 +839,13 @@ button{font-family:inherit}
         <a href="https://blog.naver.com/os99758">네이버 블로그</a>
         <a href="https://map.naver.com/p/entry/place/1967788864">네이버 플레이스</a>
         <a href="https://m.place.naver.com/hospital/1967788864/reservation">예약</a>
+        <a href="#non-covered">비급여 안내</a>
       </div>
     </div>
     <div>
       <p style="font-size:12.5px; color:#8FA6B3; line-height:1.8">진료 시간은 병원 사정에 따라 달라질 수 있습니다.<br>방문 전 전화로 확인해 주세요.</p>
     </div>
-    <p class="ft-note">본 페이지의 내용은 진료 정보 안내를 위한 것으로, 개인의 상태에 따라 진단과 치료 방법은 달라질 수 있습니다. 비급여 항목의 비용은 원내에 게시된 의료보수표를 따릅니다.</p>
+    <p class="ft-note">본 페이지의 내용은 진료 정보 안내를 위한 것으로, 개인의 상태에 따라 진단과 치료 방법은 달라질 수 있습니다. 비급여 항목의 비용은 <a href="#non-covered" style="color:#9FB6C2; text-decoration:underline">비급여 진료비용 안내</a>를 따릅니다.</p>
     <p class="ft-copy" style="grid-column:1/-1">© GEOLPO BARUN ORTHOPEDICS. ALL RIGHTS RESERVED.</p>
   </div>
 </footer>
@@ -812,6 +922,19 @@ button{font-family:inherit}
   }, { passive: true });
   activate();
 })();
+
+  // non-covered fee filter
+  var feeChips = Array.prototype.slice.call(document.querySelectorAll('.fee-chip'));
+  var feeRows = Array.prototype.slice.call(document.querySelectorAll('.fee tbody tr'));
+  feeChips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      var f = chip.getAttribute('data-fee');
+      feeChips.forEach(function(c){ c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
+      feeRows.forEach(function(tr){
+        tr.hidden = !(f === 'all' || tr.getAttribute('data-g') === f);
+      });
+    });
+  });
 </script>
 </body>
 </html>
