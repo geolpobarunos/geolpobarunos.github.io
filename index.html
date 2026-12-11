@@ -97,8 +97,8 @@ button{font-family:inherit}
 .hd{position:sticky; top:0; z-index:50; background:color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter:saturate(160%) blur(12px); border-bottom:1px solid var(--line)}
 @supports not (background: color-mix(in srgb, #fff 92%, transparent)){ .hd{background:var(--bg)} }
 .hd-in{display:flex; align-items:center; gap:16px; height:56px; flex-wrap:nowrap}
-.logo{display:flex; align-items:center; gap:9px; min-width:0}
-.logo img{height:26px; width:auto}
+.logo{display:flex; align-items:center; gap:9px; flex:0 0 auto}
+.logo img{height:26px; width:auto; flex:0 0 auto}
 .hd-tel{margin-left:auto; display:none; align-items:center; gap:7px; font-weight:700; color:var(--head); font-size:14.5px; letter-spacing:0; white-space:nowrap; flex:0 0 auto}
 .hd-tel svg{width:15px; height:15px; color:var(--teal)}
 .hd-btns{display:flex; align-items:center; gap:8px; margin-left:auto; flex:0 0 auto}
@@ -414,9 +414,9 @@ button{font-family:inherit}
     </a>
     <nav class="nav-d" aria-label="주요 메뉴">
       <a href="#about">병원소개</a>
-      <a href="#clinic">척추·관절 클리닉</a>
-      <a href="#pain">비수술 통증치료</a>
-      <a href="#rehab">도수·재활치료</a>
+      <a href="#clinic">척추·관절</a>
+      <a href="#pain">비수술 치료</a>
+      <a href="#rehab">도수·재활</a>
       <a href="#hours">진료시간</a>
       <a href="#location">오시는 길</a>
       <a href="#non-covered">비급여</a>
