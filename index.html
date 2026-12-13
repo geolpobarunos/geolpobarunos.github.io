@@ -55,8 +55,17 @@
     { "@type": "MedicalTherapy", "name": "도수·재활치료" }
   ],
   "employee": [
-    { "@type": "Physician", "name": "양성석", "jobTitle": "대표원장", "medicalSpecialty": "Orthopedic" },
-    { "@type": "Physician", "name": "이영석", "jobTitle": "원장" }
+    { "@type": "Physician", "name": "양성석", "jobTitle": "대표원장", "medicalSpecialty": "Orthopedic",
+      "description": "정형외과 전문의·스포츠의학 인증 전문의. (전) 구로 예스병원 원장, (전) CM충무병원 정형외과 과장, (전) CM충무병원 견주관절 및 슬관절·스포츠의학 전임의. 프로야구 키움히어로즈 필드닥터(2017~).",
+      "alumniOf": [
+        { "@type": "CollegeOrUniversity", "name": "순천향대학교 의과대학" },
+        { "@type": "CollegeOrUniversity", "name": "순천향대학교 대학원" }
+      ],
+      "award": "대한스포츠의학회 제20회 제마의학상",
+      "knowsAbout": ["스포츠의학", "견주관절", "슬관절", "관절경", "정형외과 초음파"] },
+    { "@type": "Physician", "name": "이영석", "jobTitle": "원장",
+      "description": "전문의. 순천향대학교 의과대학 졸업, 순천향대학교 서울병원 전공의 수료·전문의 취득.",
+      "alumniOf": [ { "@type": "CollegeOrUniversity", "name": "순천향대학교 의과대학" } ] }
   ]
 }
 </script>
@@ -208,25 +217,53 @@ button{font-family:inherit}
 }
 
 /* doctors */
-.doc-grid{display:grid; gap:14px}
+.doc-grid{display:grid; gap:14px; align-items:start}
 .doc{background:var(--card); border:1px solid var(--line); border-radius:var(--r); overflow:hidden; box-shadow:var(--shadow); display:flex; flex-direction:column}
 .doc-img{background:#fff; position:relative; overflow:hidden; border-bottom:1px solid var(--line); display:flex; justify-content:center; align-items:flex-end}
 .doc-img img{width:100%; height:380px; object-fit:contain; object-position:bottom}
-.doc-body{padding:18px 18px 20px}
+.doc-body{padding:18px 18px 20px; min-width:0}
 .doc-role{font-size:11.5px; font-weight:700; letter-spacing:.02em; color:var(--teal)}
 .doc-name{display:flex; align-items:baseline; gap:7px; margin-top:5px}
 .doc-name strong{font-size:22px; color:var(--head); letter-spacing:-.03em}
 .doc-name span{font-size:12.5px; color:var(--muted)}
-.doc-cv{margin-top:14px; border-top:1px dashed var(--line); padding-top:13px}
+.doc-sec{margin-top:15px; border-top:1px dashed var(--line); padding-top:13px}
+.doc-h{display:flex; align-items:center; gap:7px; font-size:12.5px; font-weight:700; color:var(--head); letter-spacing:-.01em}
+.doc-h::before{content:''; flex:0 0 3px; width:3px; height:11px; border-radius:2px; background:var(--teal)}
+.doc-cv{margin-top:8px}
 .doc-cv li{position:relative; padding-left:13px; font-size:13px; line-height:1.65; color:var(--text)}
 .doc-cv li + li{margin-top:5px}
 .doc-cv li::before{content:''; position:absolute; left:0; top:10px; width:4px; height:4px; border-radius:50%; background:var(--teal); opacity:.8}
+.doc-more{margin-top:13px; border-top:1px dashed var(--line)}
+.doc-more summary{display:flex; align-items:center; gap:8px; padding:13px 0 3px; cursor:pointer; list-style:none; font-size:12.5px; font-weight:700; color:var(--head); letter-spacing:-.01em}
+.doc-more summary::-webkit-details-marker{display:none}
+.doc-more summary::before{content:''; flex:0 0 3px; width:3px; height:11px; border-radius:2px; background:var(--teal)}
+.doc-more summary:hover{color:var(--teal)}
+.doc-more .cnt{font-family:var(--cond); font-size:10.5px; font-weight:600; letter-spacing:.02em; color:color-mix(in srgb, var(--teal) 82%, var(--head)); background:color-mix(in srgb, var(--teal) 10%, transparent); border-radius:999px; padding:1px 7px}
+.doc-more .ch{margin-left:auto; display:grid; place-items:center; color:var(--muted); transition:transform .2s ease}
+.doc-more .ch svg{width:15px; height:15px}
+.doc-more[open] .ch{transform:rotate(180deg)}
+.doc-more .doc-cv{margin:4px 0 13px}
+.doc-more .doc-cv li{font-size:12.5px}
+.doc-refs{margin:4px 0 14px; padding:0; list-style:none; counter-reset:ref; display:grid; gap:8px}
+.doc-refs li{counter-increment:ref; position:relative; padding-left:21px; font-size:12.5px; line-height:1.62; color:var(--text)}
+.doc-refs li::before{content:counter(ref); position:absolute; left:0; top:1px; width:16px; font-family:var(--cond); font-size:11px; font-weight:600; color:var(--teal)}
+.doc-refs .jr{color:var(--muted)}
 @media (min-width:760px){
   .doc-grid{grid-template-columns:1fr 1fr; gap:20px}
   .doc{flex-direction:row}
   .doc-img{flex:0 0 42%; display:flex; align-items:flex-end; justify-content:center}
   .doc-img img{height:auto; max-height:330px; width:auto; max-width:100%}
   .doc-body{flex:1; padding:22px 22px 24px}
+  .doc-cv.two{columns:2; column-gap:26px}
+  .doc-lead{grid-column:1/-1}
+  .doc-lead .doc-img{flex:0 0 30%; max-width:310px; align-items:stretch; border-bottom:0; border-right:1px solid var(--line)}
+  .doc-lead .doc-img img{width:100%; height:100%; max-height:none; min-height:300px; object-fit:cover; object-position:50% 6%}
+  .doc-lead .doc-body{padding:26px 28px 24px}
+  .doc-cols{display:grid; grid-template-columns:1fr 1fr; gap:0 28px}
+  .doc-cols .doc-sec + .doc-sec{border-top:0}
+  .doc-main{grid-column:1/-1}
+  .doc-main .doc-img{flex:0 0 220px; max-width:220px; border-bottom:0; border-right:1px solid var(--line)}
+  .doc-main .doc-img img{max-height:320px}
 }
 
 /* tabs */
@@ -409,6 +446,7 @@ button{font-family:inherit}
   <symbol id="i-spine" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5v19"/><path d="M8.4 5.5h7.2M8.9 9.5h6.2M9.4 13.5h5.2M10 17.5h4"/></symbol>
   <symbol id="i-us" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c1.8-2.2 3.6-2.2 5.4 0s3.6 2.2 5.4 0 3.6-2.2 5.4 0"/><path d="M3 17c1.8-2.2 3.6-2.2 5.4 0s3.6 2.2 5.4 0 3.6-2.2 5.4 0"/><path d="M3 7c1.8-2.2 3.6-2.2 5.4 0s3.6 2.2 5.4 0 3.6-2.2 5.4 0"/></symbol>
   <symbol id="i-snow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M20.2 7.2 3.8 16.8"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 6 6-6"/></symbol>
 </svg>
 
 <header class="hd">
@@ -522,30 +560,90 @@ button{font-family:inherit}
         <p class="sec-lead">스포츠 손상부터 만성 통증까지, 같은 기준으로 진단하고 치료 방향을 함께 판단합니다.</p>
       </div>
       <div class="doc-grid">
-        <article class="doc reveal">
+        <article class="doc doc-lead reveal">
           <div class="doc-img"><img src="images/doctor-yang.jpg" alt="양성석 대표원장" loading="lazy"></div>
           <div class="doc-body">
             <span class="doc-role">정형외과 전문의</span>
             <div class="doc-name"><strong>양성석</strong><span>대표원장</span></div>
-            <ul class="doc-cv">
-              <li>(전) 구로 예스병원 정형외과 원장</li>
-              <li>(전) CM충무병원 정형외과 과장</li>
-              <li>FIFA 인증전문의 (FIFA Diploma in Football Medicine)</li>
-              <li>키움히어로즈 필드닥터</li>
-              <li>스포츠의학 인증전문의</li>
-            </ul>
+            <div class="doc-cols">
+              <section class="doc-sec">
+                <h3 class="doc-h">약력</h3>
+                <ul class="doc-cv">
+                  <li>(전) 구로 예스병원 원장</li>
+                  <li>(전) CM충무병원 정형외과 과장</li>
+                  <li>(전) CM충무병원 견주관절 및 슬관절, 스포츠의학 전임의</li>
+                </ul>
+              </section>
+              <section class="doc-sec">
+                <h3 class="doc-h">주요경력</h3>
+                <ul class="doc-cv">
+                  <li>스포츠의학인증 전문의 (분과 전문의)</li>
+                  <li>FIFA인증 전문의 (FIFA Diploma in Football Medicine Course 수료)</li>
+                  <li>대한스포츠의학회 제20회 제마의학상 수상</li>
+                  <li>프로야구 키움히어로즈 필드닥터 (2017~ )</li>
+                  <li>전국체전 복싱경기 링주치의</li>
+                  <li>TFC 링닥터</li>
+                  <li>하이닥-네이버 지식in 의학상담 자문의사</li>
+                </ul>
+              </section>
+            </div>
+            <details class="doc-more">
+              <summary>주요학력 및 수련<span class="cnt">4</span><span class="ch"><svg><use href="#i-chev"/></svg></span></summary>
+              <ul class="doc-cv">
+                <li>순천향대학교 서울병원 정형외과 외래교수</li>
+                <li>순천향대학교 대학원 의학석사 취득</li>
+                <li>순천향대학교 서울병원 수련의/전공의 수료</li>
+                <li>순천향대학교 의과대학 졸업</li>
+              </ul>
+            </details>
+            <details class="doc-more">
+              <summary>학회활동<span class="cnt">12</span><span class="ch"><svg><use href="#i-chev"/></svg></span></summary>
+              <ul class="doc-cv two">
+                <li>AO TRAUMA Principle Course 이수</li>
+                <li>IMS교육 이수</li>
+                <li>World Rugby Medical Course level 1 수료</li>
+                <li>대한정형외과학회 정회원</li>
+                <li>대한견주관절학회 정회원</li>
+                <li>대한슬관절학회 정회원</li>
+                <li>대한관절경학회 정회원</li>
+                <li>대한스포츠의학회 정회원</li>
+                <li>대한정형통증의학회 정회원</li>
+                <li>대한정형초음파학과 정회원</li>
+                <li>대한정형통증의학회 TPI교육 이수</li>
+                <li>대한IMS학회 정회원</li>
+              </ul>
+            </details>
+            <details class="doc-more">
+              <summary>논문<span class="cnt">7</span><span class="ch"><svg><use href="#i-chev"/></svg></span></summary>
+              <ol class="doc-refs">
+                <li>Synovial Chondromatosis in the Subacromial Space with Hyaline Cartilage Loose Body - A Case Report - <span class="jr">(대한관절경학회지 제16권 제2호 2012)</span></li>
+                <li>Causes and Timing of Reoperation after Thoraco-Lumbar Spine Surgery <span class="jr">(대한정형외과학회지 2013; 48(4): 251-257.)</span></li>
+                <li>Comparison of Sagittal Subluxation in Two Different Three-Component Total Ankle Replacement Systems <span class="jr">(Foot &amp; Ankle International 2013 Dec;34(12):1661-8)</span></li>
+                <li>Evaluation of an Antimicrobial Silver Foam Dressing <span class="jr">(WOUNDS 2013 Jun;25(6):153-9.)</span></li>
+                <li>Do young athletes need vitamin D supplement? : Vitamin D Deficiency in Korean young athletes related factor on sports type (indoor vs outdoor), Age, Sex, BMI, Seasonal Variations <span class="jr">(대한스포츠의학회지 36권 2호 71-76(6pages))</span></li>
+                <li>Intra-Osseous Nerve Transposition in Iatrogenic Injury of the Superficial Peroneal Nerve: Two Case Reports <span class="jr">(대한족부족관절학회지 26권 1호 54 - 58 (5page))</span></li>
+                <li>Arthroscopic Electrocautery Treatment for Pseudoaneurysm of Inferomedial Genicular Artery after Arthroscopic Anterior Cruciate Ligament Reconstruction and High Tibial Osteotomy <span class="jr">(대한스포츠의학회지 41권 1호 50-53(4pages))</span></li>
+              </ol>
+            </details>
           </div>
         </article>
-        <article class="doc reveal">
+        <article class="doc doc-main reveal">
           <div class="doc-img"><img src="images/doctor-lee.jpg" alt="이영석 원장" loading="lazy"></div>
           <div class="doc-body">
             <span class="doc-role">전문의</span>
             <div class="doc-name"><strong>이영석</strong><span>원장</span></div>
-            <ul class="doc-cv">
-              <li>순천향대학교 의과대학 졸업</li>
-              <li>순천향대학교 서울병원 전공의 수료</li>
-              <li>순천향대학교 서울병원 전문의 취득</li>
-            </ul>
+            <section class="doc-sec">
+              <h3 class="doc-h">약력</h3>
+              <ul class="doc-cv two">
+                <li>순천향대학교 의과대학 졸업</li>
+                <li>순천향대학교 서울병원 전공의 수료, 전문의 취득</li>
+                <li>대한 근골격 초음파 연구회</li>
+                <li>대한 임상통증의학회</li>
+                <li>대한 IMS 학회</li>
+                <li>대한 일차진료학회</li>
+                <li>대한 비만학회</li>
+              </ul>
+            </section>
           </div>
         </article>
       </div>
