@@ -69,6 +69,60 @@
   ]
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://geolpobarunos.github.io#faq",
+  "url": "https://geolpobarunos.github.io#faq",
+  "inLanguage": "ko-KR",
+  "about": {
+    "@id": "https://geolpobarunos.github.io/#clinic"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "예약 없이 당일 방문해도 진료받을 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네, 예약 없이 당일 방문하셔도 순서대로 진료받으실 수 있습니다. 대기 시간을 줄이고 싶으신 경우 네이버 지도/플레이스를 통한 예약도 가능합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "주차는 어디에 하나요? 주차 지원이 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "병원이 위치한 걸포동 SH1012타워 건물 지하주차장을 이용하실 수 있습니다. (진료 후 원무과 데스크에 차량번호를 말씀해 주시면 주차 등록을 도와드립니다.)"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "체외충격파나 도수치료도 실손의료보험(실비) 청구가 가능한가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네, 정형외과 비급여 치료(체외충격파, 도수치료, 신경차단술 등)는 환자분이 가입하신 실손보험 상품 및 약관에 따라 보장받으실 수 있습니다. 진료 및 치료 후 보험 청구에 필요한 영수증, 진료비 세부내역서 등 제반 서류를 발급해 드립니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "수술 권유를 받았는데, 비수술 치료로 호전될 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "척추·관절 질환의 대다수는 조기에 정확한 원인을 찾으면 비수술적 치료로 충분히 호전될 수 있습니다. 걸포바른정형외과는 전문의 2인의 정확한 진단을 바탕으로 C-arm 정밀 주사치료, 집중형 체외충격파, 1:1 맞춤 도수치료 등 과잉 진료 없는 비수술 치료를 우선합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "진료 시간과 점심시간은 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "평일은 오전 9시부터 오후 7시까지(점심시간 13:00~14:00) 진료하며, 토요일은 직장인과 학생분들을 위해 점심시간 없이 오전 9시부터 오후 1시까지 진료합니다. 일요일 및 공휴일은 휴진입니다."
+      }
+    }
+  ]
+}
+</script>
 <style>
 :root{
   --navy:#0F2942; --navy-2:#0A1D2E; --teal:#0D9488; --teal-2:#14B8A6;
@@ -427,6 +481,28 @@ button{font-family:inherit}
   .fee-foot{margin-top:16px; border:0; border-radius:10px}
 }
 
+/* faq */
+.faq-list{display:grid; gap:9px}
+.faq-item{background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow); overflow:hidden; transition:border-color .2s ease}
+.faq-item[open]{border-color:color-mix(in srgb, var(--teal) 34%, var(--line))}
+.faq-item > summary{display:grid; grid-template-columns:auto 1fr auto; align-items:start; gap:11px; padding:15px 16px; cursor:pointer; list-style:none}
+.faq-item > summary::-webkit-details-marker{display:none}
+.faq-item > summary::marker{content:''}
+.faq-q{width:24px; height:24px; border-radius:7px; background:var(--navy); color:#fff; display:grid; place-items:center; font-family:var(--cond); font-size:13px; font-weight:600; line-height:1; letter-spacing:.02em; margin-top:1px}
+.faq-qt{font-size:14.5px; font-weight:700; color:var(--head); letter-spacing:-.02em; line-height:1.55; word-break:keep-all}
+.faq-item > summary:hover .faq-qt{color:var(--teal)}
+.faq-ch{width:20px; height:20px; display:grid; place-items:center; color:var(--muted); margin-top:3px; transition:transform .28s ease, color .2s ease}
+.faq-ch svg{width:16px; height:16px}
+.faq-item[open] .faq-ch{transform:rotate(180deg); color:var(--teal)}
+.faq-a{display:grid; grid-template-columns:auto 1fr; gap:11px; padding:13px 16px 16px; border-top:1px dashed var(--line)}
+.faq-alb{width:24px; height:24px; border-radius:7px; background:color-mix(in srgb, var(--teal) 14%, transparent); color:var(--teal); display:grid; place-items:center; font-family:var(--cond); font-size:13px; font-weight:600; line-height:1; letter-spacing:.02em; margin-top:1px}
+.faq-a p{font-size:13.5px; line-height:1.78; color:var(--text); word-break:keep-all}
+@media (min-width:700px){ .faq-item > summary{padding:17px 20px} .faq-a{padding:14px 20px 18px} .faq-qt{font-size:15px} .faq-a p{font-size:14px} }
+@media (prefers-reduced-motion: no-preference){
+  .faq-item[open] .faq-a{animation:faqIn .3s ease-out both}
+  @keyframes faqIn{from{opacity:0; transform:translateY(-6px)} to{opacity:1; transform:none}}
+}
+
 /* motion */
 @media (prefers-reduced-motion: no-preference){
   html.js .reveal{opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease}
@@ -463,6 +539,7 @@ button{font-family:inherit}
       <a href="#hours">진료시간</a>
       <a href="#location">오시는 길</a>
       <a href="#non-covered">비급여</a>
+      <a href="#faq">FAQ</a>
     </nav>
     <div class="hd-extra">
       <a class="hd-tel" href="tel:031-983-7588"><svg><use href="#i-phone"/></svg>031-983-7588</a>
@@ -485,6 +562,7 @@ button{font-family:inherit}
       <a href="#hours">진료시간</a>
       <a href="#location">오시는 길</a>
       <a href="#non-covered">비급여 안내</a>
+      <a href="#faq">FAQ</a>
     </div>
   </div>
 </header>
@@ -920,6 +998,74 @@ button{font-family:inherit}
           </tbody>
         </table>
         <p class="fee-foot">표시된 금액은 원내에 게시한 의료보수표와 같습니다. 사용량과 재료에 따라 금액이 달라질 수 있으므로, 진료 전에 전화(031-983-7588)로 확인하시면 정확합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sh-top"><span class="num">11</span><span class="kick">FAQ</span></div>
+        <h2 id="faq-h">자주 묻는 질문</h2>
+        <p class="sec-lead">방문 전에 가장 많이 문의하시는 내용을 정리했습니다. 여기에 없는 내용은 전화(031-983-7588)로 문의하시면 정확히 안내해 드립니다.</p>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item reveal">
+          <summary>
+            <span class="faq-q" aria-hidden="true">Q</span>
+            <span class="faq-qt">예약 없이 당일 방문해도 진료받을 수 있나요?</span>
+            <span class="faq-ch"><svg><use href="#i-chev"/></svg></span>
+          </summary>
+          <div class="faq-a">
+            <span class="faq-alb" aria-hidden="true">A</span>
+            <p>네, 예약 없이 당일 방문하셔도 순서대로 진료받으실 수 있습니다. 대기 시간을 줄이고 싶으신 경우 네이버 지도/플레이스를 통한 예약도 가능합니다.</p>
+          </div>
+        </details>
+        <details class="faq-item reveal">
+          <summary>
+            <span class="faq-q" aria-hidden="true">Q</span>
+            <span class="faq-qt">주차는 어디에 하나요? 주차 지원이 되나요?</span>
+            <span class="faq-ch"><svg><use href="#i-chev"/></svg></span>
+          </summary>
+          <div class="faq-a">
+            <span class="faq-alb" aria-hidden="true">A</span>
+            <p>병원이 위치한 걸포동 SH1012타워 건물 지하주차장을 이용하실 수 있습니다. (진료 후 원무과 데스크에 차량번호를 말씀해 주시면 주차 등록을 도와드립니다.)</p>
+          </div>
+        </details>
+        <details class="faq-item reveal">
+          <summary>
+            <span class="faq-q" aria-hidden="true">Q</span>
+            <span class="faq-qt">체외충격파나 도수치료도 실손의료보험(실비) 청구가 가능한가요?</span>
+            <span class="faq-ch"><svg><use href="#i-chev"/></svg></span>
+          </summary>
+          <div class="faq-a">
+            <span class="faq-alb" aria-hidden="true">A</span>
+            <p>네, 정형외과 비급여 치료(체외충격파, 도수치료, 신경차단술 등)는 환자분이 가입하신 실손보험 상품 및 약관에 따라 보장받으실 수 있습니다. 진료 및 치료 후 보험 청구에 필요한 영수증, 진료비 세부내역서 등 제반 서류를 발급해 드립니다.</p>
+          </div>
+        </details>
+        <details class="faq-item reveal">
+          <summary>
+            <span class="faq-q" aria-hidden="true">Q</span>
+            <span class="faq-qt">수술 권유를 받았는데, 비수술 치료로 호전될 수 있나요?</span>
+            <span class="faq-ch"><svg><use href="#i-chev"/></svg></span>
+          </summary>
+          <div class="faq-a">
+            <span class="faq-alb" aria-hidden="true">A</span>
+            <p>척추·관절 질환의 대다수는 조기에 정확한 원인을 찾으면 비수술적 치료로 충분히 호전될 수 있습니다. 걸포바른정형외과는 전문의 2인의 정확한 진단을 바탕으로 C-arm 정밀 주사치료, 집중형 체외충격파, 1:1 맞춤 도수치료 등 과잉 진료 없는 비수술 치료를 우선합니다.</p>
+          </div>
+        </details>
+        <details class="faq-item reveal">
+          <summary>
+            <span class="faq-q" aria-hidden="true">Q</span>
+            <span class="faq-qt">진료 시간과 점심시간은 어떻게 되나요?</span>
+            <span class="faq-ch"><svg><use href="#i-chev"/></svg></span>
+          </summary>
+          <div class="faq-a">
+            <span class="faq-alb" aria-hidden="true">A</span>
+            <p>평일은 오전 9시부터 오후 7시까지(점심시간 13:00~14:00) 진료하며, 토요일은 직장인과 학생분들을 위해 점심시간 없이 오전 9시부터 오후 1시까지 진료합니다. 일요일 및 공휴일은 휴진입니다.</p>
+          </div>
+        </details>
       </div>
     </div>
   </section>
