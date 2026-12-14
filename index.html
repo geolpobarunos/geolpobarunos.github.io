@@ -181,7 +181,8 @@ button{font-family:inherit}
 .hd-link{display:inline-flex; align-items:center; gap:6px; font-size:13.5px; font-weight:600; color:var(--text); padding:8px 2px; white-space:nowrap; flex:0 0 auto}
 .hd-link svg{width:15px; height:15px; color:var(--muted)}
 .hd-link-tx{display:none}
-@media (min-width:1000px){ .hd-link-tx{display:inline} .hd-link{padding:8px 4px} }
+@media (min-width:1000px){ .hd-link{padding:8px 4px} }
+@media (min-width:1200px){ .hd-link-tx{display:inline} }
 @media (max-width:359px){ .hd-btns .hd-link{display:none} }
 
 /* nav row (mobile scrolling chips / desktop inline) */
@@ -196,7 +197,7 @@ button{font-family:inherit}
   .logo img{height:30px}
   .nav-m{display:none}
   .nav-in{justify-content:center; padding:0; gap:22px; overflow:visible}
-  .nav a{padding:4px 0; font-size:14.5px; border-radius:0; position:relative}
+  .nav a{padding:4px 0; font-size:14px; border-radius:0; position:relative}
   .nav a.on{background:transparent}
   .nav a.on::after{content:''; position:absolute; left:0; right:0; bottom:-4px; height:2px; background:var(--teal); border-radius:2px}
   .hd-btns{margin-left:0}
@@ -205,9 +206,9 @@ button{font-family:inherit}
   .nav-d a{white-space:nowrap; flex:0 0 auto}
   .hd-extra{display:flex; align-items:center; gap:14px; margin-left:auto}
 }
-@media (min-width:1000px) and (max-width:1199px){ .hd-tel{display:none} .nav-d{gap:14px} }
+@media (min-width:1000px) and (max-width:1199px){ .hd-tel{display:none} .nav-d{gap:12px} }
 
-@media (min-width:1200px){ .nav-d{gap:16px} .hd-in{gap:24px} }
+@media (min-width:1200px){ .nav-d{gap:14px} .hd-in{gap:20px} }
 
 /* ---------- hero ---------- */
 .hero{position:relative; background:var(--navy); color:#fff; overflow:hidden}
