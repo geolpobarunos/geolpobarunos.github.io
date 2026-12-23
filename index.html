@@ -43,7 +43,9 @@
   "hasMap": "https://map.naver.com/p/entry/place/1967788864",
   "sameAs": ["https://blog.naver.com/os99758", "https://geolpobarunos.imweb.me/"],
   "openingHoursSpecification": [
-    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "09:00", "closes": "19:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "09:00", "closes": "19:00", "validThrough": "2026-12-31" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Wednesday","Thursday"], "opens": "09:00", "closes": "19:00", "validFrom": "2027-01-01" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Friday"], "opens": "09:00", "closes": "20:00", "validFrom": "2027-01-01" },
     { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "13:00" },
     { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "00:00", "closes": "00:00" }
   ],
@@ -118,7 +120,7 @@
       "name": "진료 시간과 점심시간은 어떻게 되나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "평일은 오전 9시부터 오후 7시까지(점심시간 13:00~14:00) 진료하며, 토요일은 직장인과 학생분들을 위해 점심시간 없이 오전 9시부터 오후 1시까지 진료합니다. 일요일 및 공휴일은 휴진입니다."
+        "text": "평일은 오전 9시부터 오후 7시까지(점심시간 13:00~14:00) 진료하며, 토요일은 직장인과 학생분들을 위해 점심시간 없이 오전 9시부터 오후 1시까지 진료합니다. 일요일 및 공휴일은 휴진입니다. 2027년 1월 1일부터는 매주 화요일·금요일에도 저녁 8시까지 야간진료를 하며, 접수는 오후 7시 40분까지입니다."
       }
     }
   ]
@@ -391,6 +393,9 @@ button{font-family:inherit}
 .ht .closed td{color:var(--muted)}
 .ht tr.lunch th,.ht tr.lunch td{border-top:1px dashed var(--line); font-size:13.5px; color:var(--muted); padding-top:10px; padding-bottom:10px}
 .ht tr.lunch th{padding-left:30px; font-weight:600}
+.ht tr.night th,.ht tr.night td{color:var(--teal); font-weight:700}
+.ht tr.night td small{display:block; font-size:11.5px; font-weight:600; color:var(--muted); line-height:1.5}
+.ht .night-tag{display:inline-block; margin-left:7px; font-size:10.5px; font-weight:700; color:var(--teal); background:color-mix(in srgb, var(--teal) 12%, transparent); border-radius:4px; padding:2px 5px; vertical-align:1px; white-space:nowrap}
 .ht-foot{margin:0; padding:0 18px 15px; font-size:12.5px; line-height:1.6; color:var(--muted)}
 .hours-side{display:grid; gap:12px; align-content:start}
 .hours-note{font-size:13px; line-height:1.75; color:var(--text); background:var(--bg2); border-radius:10px; padding:15px 16px}
@@ -884,11 +889,12 @@ button{font-family:inherit}
             <tbody>
               <tr data-day="1,2,3,4,5"><th scope="row">평일 (월~금)</th><td>09:00 – 19:00</td></tr>
               <tr class="lunch"><th scope="row">점심시간</th><td>13:00 – 14:00</td></tr>
+              <tr class="night" data-day="2,5" data-from="2027-01-01"><th scope="row">화·금 야간진료<span class="night-tag">2027년 1월부터</span></th><td>19:00 – 20:00<small>접수 19:40까지</small></td></tr>
               <tr data-day="6"><th scope="row">토요일</th><td>09:00 – 13:00</td></tr>
               <tr data-day="0" class="closed"><th scope="row">일요일</th><td>휴진</td></tr>
             </tbody>
           </table>
-          <p class="ht-foot">평일 점심시간은 13:00 – 14:00이며, 토요일은 점심시간 없이 진료합니다.</p>
+          <p class="ht-foot">평일 점심시간은 13:00 – 14:00이며, 토요일은 점심시간 없이 진료합니다. 2027년 1월 1일부터 매주 화요일·금요일은 저녁 8시까지 야간진료를 운영하며, 접수는 오후 7시 40분까지입니다.</p>
         </div>
         <div class="hours-side reveal">
           <p class="hours-note"><b>진료 시간은 병원 사정에 따라 달라질 수 있습니다.</b> 방문 전 전화(031-983-7588)로 확인해 주시면 가장 정확합니다.</p>
@@ -1069,7 +1075,7 @@ button{font-family:inherit}
           </summary>
           <div class="faq-a">
             <span class="faq-alb" aria-hidden="true">A</span>
-            <p>평일은 오전 9시부터 오후 7시까지(점심시간 13:00~14:00) 진료하며, 토요일은 직장인과 학생분들을 위해 점심시간 없이 오전 9시부터 오후 1시까지 진료합니다. 일요일 및 공휴일은 휴진입니다.</p>
+            <p>평일은 오전 9시부터 오후 7시까지(점심시간 13:00~14:00) 진료하며, 토요일은 직장인과 학생분들을 위해 점심시간 없이 오전 9시부터 오후 1시까지 진료합니다. 일요일 및 공휴일은 휴진입니다. 2027년 1월 1일부터는 매주 화요일·금요일에도 저녁 8시까지 야간진료를 하며, 접수는 오후 7시 40분까지입니다.</p>
           </div>
         </details>
       </div>
@@ -1085,7 +1091,7 @@ button{font-family:inherit}
         <div><dt>주소</dt><dd>경기도 김포시 걸포2로 33 SH1012타워 6층 602·603호</dd></div>
         <div><dt>전화</dt><dd>031-983-7588</dd></div>
         <div><dt>팩스</dt><dd>031-983-7589</dd></div>
-        <div><dt>진료</dt><dd>월~금 09:00–19:00 · 토 09:00–13:00 · 일 휴진</dd></div>
+        <div><dt>진료</dt><dd>월~금 09:00–19:00 · 화·금 야간 19:00–20:00(2027년 1월부터, 접수 19:40까지) · 토 09:00–13:00 · 일 휴진</dd></div>
       </dl>
     </div>
     <div>
@@ -1137,8 +1143,11 @@ button{font-family:inherit}
   });
 
   // today highlight in hours table
-  var today = new Date().getDay();
+  var now = new Date();
+  var today = now.getDay();
   document.querySelectorAll('.ht tr[data-day]').forEach(function(tr){
+    var from = tr.getAttribute('data-from');
+    if (from && now < new Date(from + 'T00:00:00')) return;
     if (tr.getAttribute('data-day').split(',').indexOf(String(today)) !== -1) tr.classList.add('today');
   });
 
